@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Push and Pull | Kellan Elliott-McCrea</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Push and Pull" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="A model I return to a lot when talking about engineering processes is Push and Pull. Often when we design a new process or system we struggle to get buy-in. That lack of buy-in can often be traced to having forgotten the Push, the Pull, or both." />
+<meta name="twitter:description" property="og:description" content="A model I return to a lot when talking about engineering processes is Push and Pull. Often when we design a new process or system we struggle to get buy-in. That lack of buy-in can often be traced to having forgotten the Push, the Pull, or both." />
+<link rel="canonical" href="https://kellanem.com/notes/push-and-pull" />
+<meta property="og:url" content="https://kellanem.com/notes/push-and-pull" />
+<meta property="og:site_name" content="Kellan Elliott-McCrea" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2023-09-01T17:45:45+00:00" />
+<meta property="article:modified_time" content="2023-09-01T17:45:45+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Push and Pull" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2023-09-01T17:45:45+00:00","datePublished":"2023-09-01T17:45:45+00:00","description":"A model I return to a lot when talking about engineering processes is Push and Pull. Often when we design a new process or system we struggle to get buy-in. That lack of buy-in can often be traced to having forgotten the Push, the Pull, or both.","headline":"Push and Pull","mainEntityOfPage":{"@type":"WebPage","@id":"https://kellanem.com/notes/push-and-pull"},"url":"https://kellanem.com/notes/push-and-pull"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/main.css"><link type="application/atom+xml" rel="alternate" href="https://kellanem.com/feed.xml" title="Kellan Elliott-McCrea" /><style>
+    .post-date {
+      float: right;
+    }
+  </style>
+  <script defer data-domain="kellanem.com" src="https://plausible.io/js/script.js"></script>
+
+</head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">Kellan Elliott-McCrea</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/about/">About</a><a class="page-link" href="/notes/">Notes on engineering leadership</a><a class="page-link" href="/rookery/">The Rookery</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Push and Pull</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2023-09-01T17:45:45+00:00" itemprop="datePublished">Sep 1, 2023
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p>A model I return to a lot when talking about engineering processes is Push and Pull. Often when we design a new process or system we struggle to get buy-in. That lack of buy-in can often be traced to having forgotten the Push, the Pull, or both.</p>
+
+<p>We’re all familiar with processes like “write a weekly status update” that start strong and eventually fade out to low participation, engineers automating their updates, and gibberish. When you ask people why participation faded you hear the same thing over and over, “It didn’t feel like anyone was reading it”. In this scenario, we’ve Pushed. We’ve told people they must do something, on a schedule, in a certain format. But we haven’t Pulled, we haven’t created a sense that the work is valuable, that there is a need it is filling. A low grade Pull is something like a practice of reading status updates at the weekly meeting. (It doesn’t create <em>much</em> Pull, unless there is regular meaningful discussion, but it’s something)</p>
+
+<p>Most teams have Push and Pull locked in for submitting PRs. Push: this is how we submit PRs, here is a template for doing it, this is our expectation of how engineering happens. Pull: you can’t make any forward progress on getting your work deployed unless you do it. Interestingly most teams only have the Push figured out for reviewing PRs. You <em>should</em> review PRs, you <em>should</em> review them in a timely fashion. You should, you should, you should. That’s all Push. Any wonder that so many teams struggling with PR dwell time?</p>
+
+<p>If we want a culture of dashboards and data we can make data part of the definition of done by asking people for that data at key points. You can’t launch a feature until you can tell us how you’re going to measure success. You need to be able to tell us about usage for this feature at regular review. We expect you to be the first person to know if something radically changes with the features you’ve built. That’s Pull.  We have a standard approach to dashboards including the tools and how to configure them, we have this regularly scheduled training on how to create a good dashboard, etc, that’s the Push.</p>
+
+<p>Sometimes you see systems working where there isn’t an explicit Push or Pull. Usually this means we’ve created an inherent value out of one of them. It’s just part of being a good engineer at our company that you: review PRs, or make dashboards, or write status updates. There’s still a Push and Pull there, it’s just a moral and implicit one. Like any other time you’re trying to create or change a cultural value of your team it can both be highly effective and often slow and challenging.</p>
+
+<p>So if you’re thinking about rolling out a new system, process, tool, etc. I’d strongly suggest that you think about both what the Push and what the Pull is.</p>
+
+  </div><a class="u-url" href="/notes/push-and-pull" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">Kellan Elliott-McCrea</li><li><a class="u-email" href="mailto:kellan@gmail.com">kellan@gmail.com</a></li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"><li><a href="https://github.com/kellan"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#github"></use></svg> <span class="username">kellan</span></a></li><li><a href="https://www.twitter.com/kellan"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#twitter"></use></svg> <span class="username">kellan</span></a></li><li><a href="http://laughingmeme.org">Personal blog</a></li>
+</ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>Hi. I think a lot about leading engineering teams. These are <a href="/notes">some notes on engineering leadership</a> from doing the work, teaching the work, and coaching the work. Previously: VP Eng at Dropbox, SVP at Blink Health, CTO at Etsy, Flickr Architect, etc.</p>
+      </div>
+    </div>
+
+  </div>
+
+</footer>
+</body>
+
+</html>

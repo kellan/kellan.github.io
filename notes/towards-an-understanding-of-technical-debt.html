@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Towards an understanding of technical debt | Kellan Elliott-McCrea</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Towards an understanding of technical debt" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Hello, world." />
+<meta name="twitter:description" property="og:description" content="Hello, world." />
+<link rel="canonical" href="https://kellanem.com/notes/towards-an-understanding-of-technical-debt" />
+<meta property="og:url" content="https://kellanem.com/notes/towards-an-understanding-of-technical-debt" />
+<meta property="og:site_name" content="Kellan Elliott-McCrea" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2016-01-10T00:00:00+00:00" />
+<meta property="article:modified_time" content="2016-01-10T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Towards an understanding of technical debt" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2016-01-10T00:00:00+00:00","datePublished":"2016-01-10T00:00:00+00:00","description":"Hello, world.","headline":"Towards an understanding of technical debt","mainEntityOfPage":{"@type":"WebPage","@id":"https://kellanem.com/notes/towards-an-understanding-of-technical-debt"},"url":"https://kellanem.com/notes/towards-an-understanding-of-technical-debt"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/main.css"><link type="application/atom+xml" rel="alternate" href="https://kellanem.com/feed.xml" title="Kellan Elliott-McCrea" /><style>
+    .post-date {
+      float: right;
+    }
+  </style>
+  <script defer data-domain="kellanem.com" src="https://plausible.io/js/script.js"></script>
+
+</head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">Kellan Elliott-McCrea</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/about/">About</a><a class="page-link" href="/notes/">Notes on engineering leadership</a><a class="page-link" href="/rookery/">The Rookery</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Towards an understanding of technical debt</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2016-01-10T00:00:00+00:00" itemprop="datePublished">Jan 10, 2016
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p><a data-flickr-embed="true" href="https://flic.kr/p/b3aZbr" title="Somerset tire fire"><img src="/img/1_Eka94-nYU8AyPYB_fTTeFw.jpeg" width="720" alt="Somerset tire fire" /></a></p>
+
+<p>I’ve spent the last few years rather flippantly stating, “Technical debt doesn’t exist.”</p>
+
+<p>What I was trying to say was, “I’m deeply uncomfortable with how our industry talks about this thing, I think it’s probably harmful, but I don’t know quite how to express what I mean.  Also, given that everyone seems to be really focused on this tech debt concept, I’m kind of worried that the problem is me, not the term or the industry”.</p>
+
+<p>When I first heard Peter Norvig say, “All code is liability”, that felt closer to right.</p>
+
+<p>The other week I was sitting in the car, waiting for the baby to wake up, and bantering on Slack on the topic of tech debt when my pocket computing device died, and I was forced to finish my thoughts on paper.  These are those notes.</p>
+
+<p>Technical debt exists.  But it’s relatively rare.  When you start arguing with someone about technical debt, you’ll generally encounter a definition like: Technical debt is the choices we made in our code, intentionally, to speed up development today, knowing we’d have to change them later.  Hard coding a variable because currently there is no plan to change it is a common example of technical debt.  Similarly not modularizing a function.</p>
+
+<p>This is a fairly clear, succinct, and easy to reason about definition, that describes a phenomena that exists relatively rarely.  Relatively rare compared to what?  Compared to the amount of technical debt we ascribe to the codebases we work on.  How then do we explain the overwhelming prevalence of technical debt we encounter when we talk to people about code?</p>
+
+<p>The term is being abused, or at least dangerously overloaded.</p>
+
+<h3 id="tech-debt-an-overloaded-term">“tech debt”: an overloaded term</h3>
+
+<p>There are <em>at least</em> 5 distinct things we mean we say “technical debt”.</p>
+
+<ol>
+  <li>Maintenance work</li>
+  <li>Features of the codebase that resist change</li>
+  <li>Operability choices that resist change</li>
+  <li>Code choices that suck the will to live</li>
+  <li>Dependencies that resist upgrading</li>
+</ol>
+
+<h3 id="1-maintenance-work">1. Maintenance work</h3>
+
+<p>As technologists we often intentionally or unintentionally use the term “technical debt” to describe to other teams (technical or otherwise) the necessary ongoing maintenance work a codebase needs.  In this case the wide recognition and acceptance of the term is useful shorthand for buying breathing room.  But it comes at a cost. We end up pathologizing something which is normal, often casting an earlier team as bumbling.  A characterization that easily returns to haunt us.</p>
+
+<h3 id="2-features-of-the-codebase-that-resist-change">2. Features of the codebase that resist change</h3>
+
+<p>When we program we’re writing down a very explicit and exact description of a solution to our current best understanding of the problem we’re trying to solve. Over time both the problem we are trying to solve and our understanding of it will inevitably change, often dramatically.  When that happens some percentage of our very explicit and exact description is now wrong, and a liability. Taken to the logical conclusion, given time, every line of code is wrong and a liability that will need to be dealt with.</p>
+
+<p>Therefore the second common meaning of “technical debt” is the features of the codebase we encounter in our work that make it resist change. Examples of features that can make a codebase resist change include: poor modularization, poor documentation or poor test coverage.  Just as easily though an abundance of modularization (and complexity) or an abundance documentation, and tests encoding the now the incorrect old behavior can apply a strong downward pressure on change.</p>
+
+<p>A little discussed and poorly understood design goal for code is disposability.  Given change, what design patterns can we follow that allow us to quickly expunge incorrect behavior from our codebase? Interestingly it is a much more tractable metric for measuring as opposed to more popular criteria like “elegance”. (a post for another day)</p>
+
+<p>In my experience these features that resist change are one of the most common meanings of “technical debt”. However we often lack self-awareness about it because we don’t tend to think of our work in terms of the life time of the codebase.</p>
+
+<p>An example of maintenance work might be dealing with data that accumulates over time.  An example of inevitable change might be that at some point that data that accumulates over time no longer fits on a single physical device. And the resistance will come from how straightforward it is to add a more sophisticated storage solution.</p>
+
+<h3 id="3-operability-choices-that-resist-change">3. Operability choices that resist change</h3>
+
+<p>Related to the code choices we’ve made that resist change: what are the operability choices we’ve made in the design of our systems that put downward pressure on change?</p>
+
+<p>If the site goes down every time you make a change, you stop making changes. If you don’t have metrics you can’t deploy changes confidently.  Similarly if your tests are flakey, if extensive coordination is required for a release, if you don’t have staging environments, if you can’t run product and operational experiments, if people don’t have access to the information they need to make decisions, if incentives are misaligned etc, etc.</p>
+
+<p>Attempting to improve an environment either under conditions of constant crisis, or in the face of inertia often leads to the energy drained state that programmers attribute to working on systems with large amounts of technical debt.  These are failings of operability.</p>
+
+<h3 id="4-code-choices-that-suck-the-will-to-live">4. Code choices that suck the will to live</h3>
+
+<p>Operational inertia and/or crisis isn’t the only phenomena that can lead us to feeling tired and drained. A significant percentage of what gets referred to as technical debt are the decisions that don’t so much discourage change but rather discourage us from even wanting to look at the code. The aspects of the code that suck our will to live as it were.</p>
+
+<p>We often describe this code with the suck-the-will-to-live quality as messy (spaghetti), unmaintainable, or amateurish. Often what we’re describing under the surface is fear and confusion. We don’t understand the code, and when we don’t understand things, as human, we tend to get scared, tired, and angry.  Often we find this pattern in teams who’ve inherited a codebase. The code that was originally written by a small tight knit team with a clear vision of the problem is now being worked on by (often much more senior) separate teams working in some degree of silo. What was a productive lack of indirection to the code becomes a poorly considered lack of abstraction resisting change.</p>
+
+<p>Hence the paradox: how is it that a team of brilliant senior engineers need 6 months to clean up after that one early programmer’s weekend kludge job?</p>
+
+<p>It makes no sense, unless you factor in and address the emotional impact of working on certain types of code. (and to be clear different types of code have this impact on different types of people, just another reason to be thinking about having a diverse team)</p>
+
+<p>The other time I see teams struggling with this scared-tired-angry experience is when they’re asked to work on technology that runs counter to their identity politics.  I struggle to describe this phenomena with an empathic view point and so I’ll defer, but this recent post on <a href="http://blog.aurynn.com/86/contempt-culture">contempt culture</a> is a good starting point.</p>
+
+<h3 id="5-dependencies-that-resist-upgrading">5. Dependencies that resist upgrading</h3>
+
+<p>Finally we use technical debt to describe technical decisions that bind a codebase to a technology that due to the passage of time has become a liability: it has stopped receiving updates, expertise are difficult to find, upgrade paths become convoluted. Often a single dependency pegged to an older technology cascades across your infrastructure holding back important upgrades.</p>
+
+<p>Archaic dependencies are often a symptom that we weren’t able to prioritize ongoing investment and maintenance of the codebase (see #1), and is the thing most reasonable to refer to as technical debt. Even in this often both clear cut and debilitating situation it is still a mistake to characterize the technical debt as a failing, moral or otherwise. We <em>may</em> be in this situation due to a failure of planning, foresight, or expertise. Or maybe someone made a very correct choice to focus on delivering business value knowing that building for the future is only worth worrying about if you’re actually going to survive.</p>
+
+<p>This is an area where focusing on a small number of well known technologies, and being diligent about your new technology adoption process can really pay off.</p>
+
+<h3 id="why-it-matters">Why it matters</h3>
+
+<p>The first step to addressing any problem is understanding it. When we conflate these 5 different phenomena we confuse ourselves about possible solutions.  When we take it a step further and turn these conflations into a judgement on the intellect, professionalism, and hygiene of whomever came before us we inure ourselves to the lessons those people learned. Quickly we find ourselves in a situation where we’re undertaking major engineering projects without having correctly diagnosed what caused the issues we’re trying to solve (making recapitulating those issues likely) and having discarded the iteratively won knowledge that had allowed our organization to survive to date.</p>
+
+<p>The two most common solutions both often make the problem worse:</p>
+
+<ol>
+  <li>Declaring bankruptcy and rewriting from the ground up.</li>
+  <li>Papering over the issue with a layer of indirection/proxy/wrapper</li>
+</ol>
+
+<p>Rather if you are addressing a problem you understand and have correctly diagnosed you can put together a reasonable strategy for iterating and measuring your way to improvement. (and if you aren’t measuring when making changes you aren’t doing engineering, but that’s an essay for a different day)</p>
+
+<p>And finally you should especially worry if your team believes they’re “fixing” or “paying off” technical debt.  All code is technical debt. All code is, to varying degrees, an incorrect bet on what the future will look like.  You can address issues that are damaging to productivity, operability and morale, but only way to “fix technical debt” is “rm -rf”.</p>
+
+  </div><a class="u-url" href="/notes/towards-an-understanding-of-technical-debt" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">Kellan Elliott-McCrea</li><li><a class="u-email" href="mailto:kellan@gmail.com">kellan@gmail.com</a></li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"><li><a href="https://github.com/kellan"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#github"></use></svg> <span class="username">kellan</span></a></li><li><a href="https://www.twitter.com/kellan"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#twitter"></use></svg> <span class="username">kellan</span></a></li><li><a href="http://laughingmeme.org">Personal blog</a></li>
+</ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>Hi. I think a lot about leading engineering teams. These are <a href="/notes">some notes on engineering leadership</a> from doing the work, teaching the work, and coaching the work. Previously: VP Eng at Dropbox, SVP at Blink Health, CTO at Etsy, Flickr Architect, etc.</p>
+      </div>
+    </div>
+
+  </div>
+
+</footer>
+</body>
+
+</html>

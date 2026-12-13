@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>The 5 Whys of Organizational Design. | Kellan Elliott-McCrea</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="The 5 Whys of Organizational Design." />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Recently I wrote about sizing engineering organizations, and how you can think about it as an exercise in managing concurrency. In understanding org size I talk about the mental exercise of thinking about how the number of concurrent work streams you’re taking on as a team applies upward pressure on the needs of your organization (e.g. you need more managers, who need more directors, who need a more senior CTO, etc) The inverse exercise is also useful." />
+<meta name="twitter:description" property="og:description" content="Recently I wrote about sizing engineering organizations, and how you can think about it as an exercise in managing concurrency. In understanding org size I talk about the mental exercise of thinking about how the number of concurrent work streams you’re taking on as a team applies upward pressure on the needs of your organization (e.g. you need more managers, who need more directors, who need a more senior CTO, etc) The inverse exercise is also useful." />
+<link rel="canonical" href="https://kellanem.com/notes/whys-of-organizational-design" />
+<meta property="og:url" content="https://kellanem.com/notes/whys-of-organizational-design" />
+<meta property="og:site_name" content="Kellan Elliott-McCrea" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2019-05-01T06:04:45+00:00" />
+<meta property="article:modified_time" content="2019-05-01T06:04:45+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="The 5 Whys of Organizational Design." />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2019-05-01T06:04:45+00:00","datePublished":"2019-05-01T06:04:45+00:00","description":"Recently I wrote about sizing engineering organizations, and how you can think about it as an exercise in managing concurrency. In understanding org size I talk about the mental exercise of thinking about how the number of concurrent work streams you’re taking on as a team applies upward pressure on the needs of your organization (e.g. you need more managers, who need more directors, who need a more senior CTO, etc) The inverse exercise is also useful.","headline":"The 5 Whys of Organizational Design.","mainEntityOfPage":{"@type":"WebPage","@id":"https://kellanem.com/notes/whys-of-organizational-design"},"url":"https://kellanem.com/notes/whys-of-organizational-design"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/main.css"><link type="application/atom+xml" rel="alternate" href="https://kellanem.com/feed.xml" title="Kellan Elliott-McCrea" /><style>
+    .post-date {
+      float: right;
+    }
+  </style>
+  <script defer data-domain="kellanem.com" src="https://plausible.io/js/script.js"></script>
+
+</head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">Kellan Elliott-McCrea</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger"><a class="page-link" href="/about/">About</a><a class="page-link" href="/notes/">Notes on engineering leadership</a><a class="page-link" href="/rookery/">The Rookery</a></div>
+      </nav></div>
+</header>
+<main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">The 5 Whys of Organizational Design.</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2019-05-01T06:04:45+00:00" itemprop="datePublished">May 1, 2019
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p>Recently I wrote about <a href="/notes/on-team-size">sizing engineering organizations</a>, and how you can think about it as an exercise in managing concurrency.  In understanding org size I talk about the mental exercise of thinking about how the number of concurrent work streams you’re taking on as a team applies upward pressure on the needs of your organization (e.g. you need more managers, who need more directors, who need a more senior CTO, etc) The inverse exercise is also useful.</p>
+
+<p>As is so often the case with conversations about organizational design the problem statement usually starts like, “we need a new engineering leader”.  Should we hire a new VPE and move all our managers there (except of course for that one team)? Should we hire a CTO to own architectural conversations but maybe not have anyone report to them? Maybe this half of our team could report to the CPO?</p>
+
+<p>I spend a lot of time trying to convince teams that this is the wrong way to think about organizational design.  You can’t solve questions of organizational design by shuffling responsibilities around the board like so many chips on the roulette table. (or memorably once like so many stacks of Starburst candy on the floor of the CEO’s office)  And you can’t solve your team’s problems by slicing more thinly the responsibilities at the top, no matter how often someone tells you the hoary distinction that the VPE is there to manage people and the CTO is there to make technical decisions. (a distinction that is not only bad, and wrong, but will eventually leave your company a pile of burning rubble).  These are the wrong questions.  So what are the right questions?</p>
+
+<h3 id="get-curious">Get Curious</h3>
+
+<p>When faced with these problems I find it useful to walk the stack down to the front line of work to understand what are the pressures on this complex system.  Call it the “5 (possibly rhetorical) Whys of Organizational Design”.</p>
+
+<p>Q1: Why can’t your CTO/VPE/Head of Engineering create the context where these problems are getting solved?</p>
+
+<p>A: Well they’re just spread really thin</p>
+
+<p>Q2: So why aren’t your directors helping take the load off?</p>
+
+<p>A: Well they’re spread really thin as well (or we don’t have them)</p>
+
+<p>Q3: So why aren’t your eng managers taking load off the directors?</p>
+
+<p>A: They’re spread really thin as well, we just promoted one of them from being a senior engineer, etc</p>
+
+<p>Q4: So why aren’t your tech leads taking load off your managers?</p>
+
+<p>A: They’re spread really thin (or we don’t have them)</p>
+
+<p>Q5: So why aren’t your senior engineers taking load off your tech-leads?</p>
+
+<p>And by now we often get to the interesting actionable answers.</p>
+
+<h3 id="some-common-discoveries-along-the-way">Some common discoveries along the way:</h3>
+
+<ul>
+  <li>your head of engineering doesn’t have anyone they can delegate organizational work to ⇒ you need directors.</li>
+  <li>your directors are spending all their time managing and can’t contribute to organizational capacity ⇒ you need managers.</li>
+  <li>your managers are spending all their time dealing with the fact that their team is comprised of humans ⇒ they either need fewer direct reports or to be managing people in a less drama inducing work place.</li>
+  <li>your managers are spending all their time tech leading ⇒ you need tech leads.</li>
+  <li>your managers are spending too much time reviewing PRs ⇒ stop being a control freak and trust your team. you’re hiring smart people to make good decisions. if you can’t trust them that’s a leadership failure.</li>
+  <li>your managers are spending too much time coding ⇒ you need more engineers or to do less.</li>
+  <li>you don’t have tech-leads because every team is super small, maybe one engineer per team ⇒ you’re doing too many things. also you like failing.</li>
+  <li>your tech-leads spend all their time reviewing PRs ⇒ seriously, stop it.</li>
+  <li>your tech-leads and/or senior engineers spend all their time coding ⇒ your definition of senior doesn’t include leadership.  you need to fix that.  likely as far back as your hiring process.</li>
+  <li>your senior engineers are busy working on less important things ⇒ it’s <em>possible</em> communication has broken down.  or maybe prioritization isn’t as clear as you thought it was?</li>
+  <li>your senior engineers are spending all their time firefighting ⇒ likely you’ve created insufficient slack in the system to allow for training and tool building.</li>
+  <li>your senior engineers don’t have anyone to mentor/train, they’re discouraged by the constant firefighting, they’ve become cynical about your lack of ability to plan, and they’d like to wander off and just build something shiny to give their brain a rest ⇒ did you do that thing where you “only hire seniors”, because that’s what it sounds like.  alternately, did you do that thing where you spent a lot of energy selling your “hard technical problems” during your interview loop, but having those problems was a bit … aspirational?</li>
+  <li>your CTO/VPE/HoE doesn’t actually want to think about any of these problems. ⇒ are you sure?  have you asked them? if so, you’re right, you need a new head of engineering.</li>
+</ul>
+
+  </div><a class="u-url" href="/notes/whys-of-organizational-design" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">Kellan Elliott-McCrea</li><li><a class="u-email" href="mailto:kellan@gmail.com">kellan@gmail.com</a></li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"><li><a href="https://github.com/kellan"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#github"></use></svg> <span class="username">kellan</span></a></li><li><a href="https://www.twitter.com/kellan"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#twitter"></use></svg> <span class="username">kellan</span></a></li><li><a href="http://laughingmeme.org">Personal blog</a></li>
+</ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>Hi. I think a lot about leading engineering teams. These are <a href="/notes">some notes on engineering leadership</a> from doing the work, teaching the work, and coaching the work. Previously: VP Eng at Dropbox, SVP at Blink Health, CTO at Etsy, Flickr Architect, etc.</p>
+      </div>
+    </div>
+
+  </div>
+
+</footer>
+</body>
+
+</html>
