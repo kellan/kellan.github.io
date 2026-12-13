@@ -35,6 +35,8 @@ feed:
   tags:
     except:
       - mlp
+  collections:
+    - rookery
 
 # Exclude from processing.
 # The following items will not be processed, by default. Create a custom list
@@ -47,3 +49,11 @@ feed:
 #   - vendor/cache/
 #   - vendor/gems/
 #   - vendor/ruby/
+
+collections:
+  rookery:
+    output: true
+    permalink: /rookery/:year/:title/
+
+exclude:
+  - rookery/

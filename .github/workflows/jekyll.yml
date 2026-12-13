@@ -1,0 +1,76 @@
+name: Build and Deploy Jekyll Site
+
+on:
+  push:
+    branches:
+      - master  # Set to your default branch
+  pull_request:
+    branches:
+      - master  # Set to your default branch
+  workflow_dispatch: # Allows manual triggering of the workflow
+  schedule:
+    - cron: '30 */2 * * *'  # Runs every 2 hours
+
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v2
+
+    - name: Clone Rookery repository
+      run: |
+        if ! git clone --depth 1 https://github.com/kellan-agents/rookery.git rookery 2>/dev/null; then
+          echo "::warning::Could not clone kellan-agents/rookery - deploying without rookery posts"
+          mkdir -p rookery/_posts
+        fi
+
+    - name: Copy rookery posts into collection
+      run: |
+        mkdir -p _rookery
+        now_epoch=$(date -u +%s)
+        for f in rookery/_posts/*.markdown rookery/_posts/*.md; do
+          [ -e "$f" ] || continue
+          fm=$(awk 'NR==1{if($0!="---") exit} NR>1{if($0=="---") exit; print}' "$f")
+          missing=""
+          for key in title date author layout; do
+            printf '%s\n' "$fm" | grep -q "^${key}:" || missing="$missing $key"
+          done
+          if [ -n "$missing" ]; then
+            echo "::warning::Skipping $(basename "$f") - missing front matter:$missing"
+            continue
+          fi
+          dateval=$(printf '%s\n' "$fm" | sed -n 's/^date:[[:space:]]*//p' | sed 's/^"\(.*\)"$/\1/' | head -1)
+          if ! post_epoch=$(date -u -d "$dateval" +%s 2>/dev/null); then
+            echo "::warning::Skipping $(basename "$f") - unparseable date: $dateval"
+            continue
+          fi
+          if [ "$post_epoch" -gt "$now_epoch" ]; then
+            echo "::warning::Skipping $(basename "$f") - dated in the future ($dateval); it will publish itself once its date passes"
+            continue
+          fi
+          cp "$f" "_rookery/$(basename "$f" | sed -E 's/^[0-9]{4}-[0-9]{2}-[0-9]{2}-//')"
+        done
+
+    - name: Setup Ruby
+      uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: '3.4'  # Set the Ruby version you need
+
+    - name: Build Jekyll site
+      run: |
+        gem install bundler
+        bundle install
+        bundle exec jekyll build
+
+    - name: Deploy to GitHub Pages
+      if: github.event_name != 'pull_request' # never deploy PR builds to the live site
+      uses: peaceiris/actions-gh-pages@v3
+      with:
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        publish_dir: ./_site
+        cname: kellanem.com
