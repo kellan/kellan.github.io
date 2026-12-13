@@ -12,6 +12,9 @@ on:
     - cron: '30 */2 * * *'  # Runs every 2 hours
 
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -63,9 +66,6 @@ jobs:
         gem install bundler
         bundle install
         bundle exec jekyll build
-
-    - name: Generate search index
-      run: npx -y pagefind@latest --site _site
 
     - name: Deploy to GitHub Pages
       if: github.event_name != 'pull_request' # never deploy PR builds to the live site
