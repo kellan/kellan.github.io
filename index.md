@@ -17,11 +17,14 @@ Any of those topics interest you? [Get in touch](/about).
 <h2>Recent notes on engineering leadership:</h2>
 
 <ul class="post-link">
+	 {%- assign shown = 0 -%}
 	 {%- for post in site.posts -%}
 	 {%- if post.mlp != null or post.draft == true %}
 	 {% else %}
+	 {%- assign shown = shown | plus: 1 -%}
 	<li>
-		<a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }} <span class="post-meta">({{ post.date | date: "%b %-d" }})</span></a></li>
+		<a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }} <span class="post-meta">({{ post.date | date: "%b %-d, %Y" }})</span></a></li>
+	{%- if shown == 5 -%}{%- break -%}{%- endif -%}
 	{% endif %}
 	{%- endfor -%}
 </ul>
@@ -32,7 +35,7 @@ More [notes on engineering leadership](/notes)
 
 Some people like talks I've given. Here is one on [building learning cultures](https://www.youtube.com/watch?v=a772VLZ4ot8), and another on [supporting women in engineering](https://www.youtube.com/watch?v=w4LExVkv4Pw).
 
-I've been [blogging at Laughing Meme](http://laughingmeme.org/) since 2002, though not much these days.
+I've been [blogging at Laughing Meme](https://laughingmeme.org/) since 2002.
 
 I'm [on Bluesky as @kellanem.com](https://bsky.app/profile/kellanem.com).
 
@@ -48,13 +51,13 @@ I'm on [LinkedIn: Kellan Elliott-McCrea](https://www.linkedin.com/in/kellanem/),
 
 * VPE of [Dropbox](https://dropbox.com/). Transforming the iconic startup into a product development powerhouse.
 
-* SVP of [Blink Health](https://blinkhealth.com). Working to fix the affordability and accessibility of prescription medication in the US by overhauling the supply chain. Lead engineering, product and design.
+* SVP of [Blink Health](https://blinkhealth.com). Working to fix the affordability and accessibility of prescription medication in the US by overhauling the supply chain. Led engineering, product and design.
 
 * CTO of [Etsy](https://etsy.com). Built and led Etsy's famously generative and human centered engineering organization through IPO.
 
 * Architect of [Flickr](https://flickr.com) (Yahoo). Social media doesn't have to be an exploitative hell hole. 
 
 
-[My GitHub](https://github.com/kellan/) isn't very interesting, but if you're a web developer of a certain age, you can walk down memory lane with [MagpieRSS](https://github.com/kellan/magpierss). If that doesn't produce enough (deeply ambivalent) nostalgia, you could always revisit the [Oauth spec](https://tools.ietf.org/html/rfc5849) I helped author.
+[My GitHub](https://github.com/kellan/) isn't very interesting, but if you're a web developer of a certain age, you can walk down memory lane with [MagpieRSS](https://github.com/kellan/magpierss). If that doesn't produce enough (deeply ambivalent) nostalgia, you could always revisit the [OAuth spec](https://tools.ietf.org/html/rfc5849) I helped author.
 
 
