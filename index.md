@@ -34,7 +34,7 @@ Some people like talks I've given. Here is one on [building learning cultures](h
 
 I've been [blogging at Laughing Meme](http://laughingmeme.org/) since 2002, though not much these days.
 
-I've been [pretty active on Twitter as @kellan](https://twitter.com/kellan) for a while now (#47).  Yes, I love it and hate it as much as you do. 
+I'm [on Bluesky as @kellanem.com](https://bsky.app/profile/kellanem.com).
 
 I'm on [LinkedIn: Kellan Elliott-McCrea](https://www.linkedin.com/in/kellanem/), but the abridged version is:
 
