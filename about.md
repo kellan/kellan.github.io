@@ -23,7 +23,7 @@ For fun: 🚴 ☕ 🥾 📚 🎭
 <h2 id="contact">Contact</h2>
 
 * email: kellan@gmail.com
-* twitter: [@kellan](https://twitter.com/kellan)
+* bluesky: [@kellanem.com](https://bsky.app/profile/kellanem.com)
 * linkedin: [kellanem](https://www.linkedin.com/in/kellanem/)
 * web: [kellanem.com](https://kellanem.com)
-* blog: [Laughing Meme](http://laughingmeme.org)
+* blog: [Laughing Meme](https://laughingmeme.org)
